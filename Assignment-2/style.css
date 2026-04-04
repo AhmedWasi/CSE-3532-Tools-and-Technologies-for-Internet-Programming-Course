@@ -1,0 +1,32 @@
+body{
+        background-color: #949494;
+
+}
+
+h1 {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin: 20px 0;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 15px;
+    width: 80%;
+    margin: auto;
+}
+
+.image-box {
+    overflow: hidden; 
+    border-radius: 10px;
+}
+
+.image-box img {
+    width: 100%;
+    transition: transform 0.4s ease; 
+}
+
+.image-box:hover img {
+    transform: scale(1.1); 
+}
