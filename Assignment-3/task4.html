@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Form Validator</title>
+
+
+    <script src="https://cdn.tailwindcss.com"></script>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <form class="bg-white p-6 rounded-lg shadow-md text-center" onsubmit="validateForm(event)">
+    <h2 class="text-2xl font-bold mb-4">Registration Form</h2>
+
+    <input class="mb-4 border border-gray-300 rounded py-2 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500" type="text" id="name" placeholder="Enter name">
+    <p id="nameError" class="error mb-4 text-sm text-red-400"></p>
+
+    <input class="mb-4 border border-gray-300 rounded py-2 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500" type="text" id="email" placeholder="Enter email">
+    <p id="emailError" class="error mb-4 text-sm text-red-400"></p>
+
+    <input class="mb-4 border border-gray-300 rounded py-2 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500" type="number" id="age" placeholder="Enter age">
+    <p id="ageError" class="error mb-4 text-sm text-red-400"></p>
+
+    <label>
+      <input class="mb-4 form-checkbox h-3 w-5 text-blue-600 transition duration-150 ease-in-out text-sm" type="checkbox" id="terms" style="width:auto;">
+      I agree to terms
+    </label>
+    <p id="termsError" class="error mb-4 text-sm text-red-400"></p>
+
+    <button class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded" type="submit">Submit</button>
+
+    <p id="success"></p>
+  </form>
+
+  <script>
+    function validateForm(event) {
+      event.preventDefault();
+
+      let name = document.getElementById("name").value;
+      let email = document.getElementById("email").value;
+      let age = Number(document.getElementById("age").value);
+      let terms = document.getElementById("terms").checked;
+
+      let valid = true;
+
+      document.getElementById("nameError").innerHTML = "";
+      document.getElementById("emailError").innerHTML = "";
+      document.getElementById("ageError").innerHTML = "";
+      document.getElementById("termsError").innerHTML = "";
+      document.getElementById("success").innerHTML = "";
+
+      if (name.length < 3) {
+        document.getElementById("nameError").innerHTML = "Name must be at least 3 letters";
+        valid = false;
+      }
+
+      if (!email.includes("@")) {
+        document.getElementById("emailError").innerHTML = "Email must contain @";
+        valid = false;
+      }
+
+      if (age < 18 || age > 60) {
+        document.getElementById("ageError").innerHTML = "Age must be between 18 and 60";
+        valid = false;
+      }
+
+      if (terms == false) {
+        document.getElementById("termsError").innerHTML = "You must agree to terms";
+        valid = false;
+      }
+
+      if (valid == true) {
+        document.getElementById("success").innerHTML =
+          "Form Submitted Successfully ✅";
+      }
+    }
+  </script>
+
+</body>
+</html>

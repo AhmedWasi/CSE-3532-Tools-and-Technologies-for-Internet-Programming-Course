@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Number Guessing Game</title>
+  
+    <script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+<body class="text-center font-[Arial] mt-10">
+
+  <h2 class="text-2xl font-bold mb-4">Number Guessing Game</h2>
+  <p  class="text-sm mb-4">Guess a number between 1 and 100</p>
+
+  <input class="border border-gray-300 rounded py-2 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500 my-6" type="number" id="guess" placeholder="Enter your guess"><br>
+  <button onclick="checkGuess()" class="text-center bg-blue-400 text-white py-2 px-2 rounded hover:bg-blue-600 text-sm">Guess</button>
+  <button onclick="resetGame()" class="text-center bg-gray-400 text-white py-2 px-2 rounded hover:bg-gray-600 text-sm mb-4">Reset</button>
+
+  <p id="message"></p>
+  <p id="tries"></p>
+
+  <script>
+    let secretNumber = Math.floor(Math.random() * 100) + 1;
+    let count = 0;
+
+    function checkGuess() {
+      let guess = Number(document.getElementById("guess").value);
+      count++;
+
+      if (guess > secretNumber) {
+        document.getElementById("message").innerHTML = "Too High!";
+      } 
+      else if (guess < secretNumber) {
+        document.getElementById("message").innerHTML = "Too Low!";
+      } 
+      else {
+        document.getElementById("message").innerHTML = "Correct!";
+      }
+
+      document.getElementById("tries").innerHTML = "Tries: " + count;
+    }
+
+    function resetGame() {
+      secretNumber = Math.floor(Math.random() * 100) + 1;
+      count = 0;
+      document.getElementById("guess").value = "";
+      document.getElementById("message").innerHTML = "";
+      document.getElementById("tries").innerHTML = "";
+    }
+  </script>
+
+</body>
+</html>

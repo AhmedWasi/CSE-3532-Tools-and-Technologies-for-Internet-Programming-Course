@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Unit Converter</title>
+
+      <script src="https://cdn.tailwindcss.com"></script>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+
+
+</head>
+<body class="text-center p-10 font-[playfair-display]">
+
+  <h2 class="text-5xl text-purple-800 font-bold mb-4 mb-6">Unit Converter</h2>
+
+  <input class="border border-gray-300 rounded py-2 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500" type="text" id="value" placeholder="Enter value" oninput="convert()">
+
+  <select class="mb-4 border border-gray-300 rounded py-2 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500" id="unit" onchange="convert()">
+    <option value="km">km</option>
+    <option value="m">m</option>
+    <option value="cm">cm</option>
+    <option value="mm">mm</option>
+  </select>
+
+  <p id="error"></p>
+  <div id="result"></div>
+
+  <script>
+    function convert() {
+      let value = Number(document.getElementById("value").value);
+      let unit = document.getElementById("unit").value;
+
+      if (document.getElementById("value").value == "" || isNaN(value)) {
+        document.getElementById("error").innerHTML = "Please enter a valid number";
+        document.getElementById("result").innerHTML = "";
+        return;
+      }
+
+      document.getElementById("error").innerHTML = "";
+
+      let meter;
+
+      if (unit == "km") {
+        meter = value * 1000;
+      } else if (unit == "m") {
+        meter = value;
+      } else if (unit == "cm") {
+        meter = value / 100;
+      } else {
+        meter = value / 1000;
+      }
+
+      let km = meter / 1000;
+      let cm = meter * 100;
+      let mm = meter * 1000;
+
+      document.getElementById("result").innerHTML =
+        "Kilometer: " + km + " km<br>" +
+        "Meter: " + meter + " m<br>" +
+        "Centimeter: " + cm + " cm<br>" +
+        "Millimeter: " + mm + " mm";
+    }
+  </script>
+
+</body>
+</html>

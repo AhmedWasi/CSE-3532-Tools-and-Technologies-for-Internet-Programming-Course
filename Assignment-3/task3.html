@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Digital Clock</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+</head>
+<body class="text-center p-10 font-[playfair-display]">
+
+  <h2 class="text-5xl text-purple-800 font-bold mb-4 mb-6">Digital Clock</h2>
+
+  <div id="clock" class="text-6xl font-bold text-blue-500 mb-4"></div>
+  <div id="greeting" class="text-3xl text-green-500"></div>
+
+  <script>
+    function showClock() {
+      let now = new Date();
+
+      let hour = now.getHours();
+      let minute = now.getMinutes();
+      let second = now.getSeconds();
+
+      if (hour < 10) hour = "0" + hour;
+      if (minute < 10) minute = "0" + minute;
+      if (second < 10) second = "0" + second;
+
+      document.getElementById("clock").innerHTML =
+        hour + ":" + minute + ":" + second;
+
+      let h = now.getHours();
+      let text = "";
+
+      if (h >= 5 && h <= 11) {
+        text = "Good Morning";
+      } else if (h >= 12 && h <= 17) {
+        text = "Good Afternoon";
+      } else if (h >= 18 && h <= 21) {
+        text = "Good Evening";
+      } else {
+        text = "Good Night";
+      }
+
+      document.getElementById("greeting").innerHTML = text;
+    }
+
+    setInterval(showClock, 1000);
+    showClock();
+  </script>
+
+</body>
+</html>
+
+
